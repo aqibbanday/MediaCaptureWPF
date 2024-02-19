@@ -34,7 +34,7 @@ CapturePreviewNative::CapturePreviewNative(_In_ D3DImage^ image, unsigned int wi
 
     Trace("CapturePreviewNative::CapturePreview@ wrapping the native sink in managed object");
 
-    m_sink = Marshal::GetObjectForIUnknown(IntPtr(sink.p));
+    m_sink = Marshal::GetObjectForIUnknown(IntPtr(sink));
 
     m_state = new CapturePreviewNativeState(width, height, sink);
 }

@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Interop;
 using System.Windows.Media;
+using Windows.Foundation.Collections;
 using Windows.Media;
 using Windows.Media.Capture;
 using Windows.Media.MediaProperties;
@@ -21,7 +22,7 @@ namespace MediaCaptureWPF
 
         public CapturePreview(MediaCapture capture)
         {
-            var props = (VideoEncodingProperties)capture.VideoDeviceController.GetMediaStreamProperties(MediaStreamType.VideoPreview);
+            var props = (VideoEncodingProperties)capture.VideoDeviceController.GetMediaStreamProperties(MediaStreamType.VideoRecord);
             m_width = props.Width;
             m_height = props.Height;
 
@@ -38,7 +39,8 @@ namespace MediaCaptureWPF
                 Container = null
             };
 
-            await m_capture.StartPreviewToCustomSinkAsync(profile, (IMediaExtension)m_preview.MediaSink);
+            var obj = (IMediaExtension)m_preview.MediaSink;
+            await m_capture.StartRecordToCustomSinkAsync(profile, obj);
         }
 
         public async Task StopAsync()
